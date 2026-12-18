@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Theme Park Tycoon 3D — Multiplayer Edition</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0b1120; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; touch-action: none; }
+    #canvas-root { position: fixed; inset: 0; z-index: 1; }
+    .glass { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; }
+    .btn { border: none; cursor: pointer; font-weight: 700; border-radius: 12px; padding: 9px 14px; font-size: 12px; transition: transform 0.1s, filter 0.15s; }
+    .btn:active { transform: scale(0.95); }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #0f172a; }
+    .btn-emerald { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.1); color: #f8fafc; }
+    .hidden { display: none !important; }
+    #ui-root { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+    .interactive { pointer-events: auto; }
+    .editable-ctrl.edit-outline { outline: 2px dashed #fbbf24; outline-offset: 4px; cursor: move; }
+    #joystick { position: fixed; bottom: 86px; left: 18px; width: 118px; height: 118px; border-radius: 50%; background: rgba(15,23,42,0.5); border: 2px solid rgba(255,255,255,0.28); touch-action: none; }
+    #joystick-knob { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fde68a, #d97706); pointer-events: none; }
+    #action-pad { position: fixed; bottom: 86px; right: 18px; display: flex; gap: 8px; flex-wrap: wrap; max-width: 190px; justify-content: flex-end; }
+    .pad-btn { width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.22); background: rgba(15,23,42,0.75); color: #fff; font-size: 10px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  </style>
+</head>
+<body>
+  <div id="canvas-root"></div>
+  <div id="ui-root"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: theme-park-tycoon-server
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: CLIENT_ORIGIN
+        value: "*"
+
+  - type: web
+    name: theme-park-tycoon-client
+    runtime: static
+    rootDir: client
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_SERVER_URL
+        fromService:
+          type: web
+          name: theme-park-tycoon-server
+          property: host
